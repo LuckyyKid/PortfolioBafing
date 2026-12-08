@@ -1,0 +1,26 @@
+---
+// index.astro : la page d'accueil en français (adresse /).
+// Elle assemble les sections dans l'ordre ; le contenu de chacune est dans src/components/.
+import Base from '../layouts/Base.astro';
+import Navigation from '../components/Navigation.astro';
+import Hero from '../components/Hero.astro';
+import Projets from '../components/Projets.astro';
+import Parcours from '../components/Parcours.astro';
+import APropos from '../components/APropos.astro';
+import Contact from '../components/Contact.astro';
+import PiedDePage from '../components/PiedDePage.astro';
+
+const langue = 'fr';
+---
+
+<Base langue={langue}>
+  <Navigation langue={langue} />
+  <main id="contenu">
+    <Hero langue={langue} />
+    <Projets langue={langue} />
+    <Parcours langue={langue} />
+    <APropos langue={langue} />
+    <Contact langue={langue} />
+  </main>
+  <PiedDePage langue={langue} />
+</Base>

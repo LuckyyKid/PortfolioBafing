@@ -1,0 +1,99 @@
+---
+// Projets.astro : la section sombre qui affiche tes projets en cartes de verre.
+// Les projets viennent de src/data/projets.js : on en ajoute un sans toucher à ce fichier.
+import { projets } from '../data/projets.js';
+import { textes } from '../data/textes.js';
+
+interface Props {
+  langue: 'fr' | 'en';
+}
+const { langue } = Astro.props;
+const t = textes[langue];
+---
+
+<section class="projets" id="projets" aria-labelledby="projets-titre">
+  <div class="conteneur">
+    <h2 id="projets-titre">{t.projetsTitre}</h2>
+    <p class="intro">{t.projetsIntro}</p>
+
+    <ul class="grille">
+      {projets.map((projet) => (
+        <li class="carte verre">
+          <h3>{projet.titre[langue]}</h3>
+          <p>{projet.description[langue]}</p>
+          <ul class="outils" aria-label={t.projetsOutils}>
+            {projet.outils.map((outil) => <li>{outil}</li>)}
+          </ul>
+          <a href={projet.lien}>
+            {t.projetsVoir}<span class="invisible"> : {projet.titre[langue]}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .projets {
+    padding-block: var(--espace-10);
+    background: var(--sombre);
+  }
+
+  h2 {
+    font-size: var(--taille-titre-section);
+    font-weight: var(--graisse-forte);
+    letter-spacing: var(--approche-titre);
+    line-height: var(--interligne-titre);
+  }
+
+  .intro {
+    margin-top: var(--espace-2);
+    color: var(--texte-sur-sombre-doux);
+  }
+
+  .grille {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+    gap: var(--espace-3);
+    margin: var(--espace-6) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .carte {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-2);
+    padding: var(--espace-4);
+  }
+
+  h3 {
+    font-size: var(--taille-carte-titre);
+    font-weight: var(--graisse-moyenne);
+  }
+
+  .carte p {
+    color: var(--texte-sur-sombre-doux);
+  }
+
+  .outils {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espace-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--taille-petit);
+  }
+
+  .outils li {
+    padding: 0 var(--espace-1);
+    border: var(--trait) solid var(--verre-contour);
+    border-radius: var(--arrondi-pilule);
+  }
+
+  .carte a {
+    margin-top: auto;
+    font-weight: var(--graisse-moyenne);
+  }
+</style>

@@ -1,0 +1,26 @@
+---
+// en/index.astro : la page d'accueil en anglais (adresse /en/).
+// Mêmes sections que la page française ; les textes anglais sont dans src/data/.
+import Base from '../../layouts/Base.astro';
+import Navigation from '../../components/Navigation.astro';
+import Hero from '../../components/Hero.astro';
+import Projets from '../../components/Projets.astro';
+import Parcours from '../../components/Parcours.astro';
+import APropos from '../../components/APropos.astro';
+import Contact from '../../components/Contact.astro';
+import PiedDePage from '../../components/PiedDePage.astro';
+
+const langue = 'en';
+---
+
+<Base langue={langue}>
+  <Navigation langue={langue} />
+  <main id="contenu">
+    <Hero langue={langue} />
+    <Projets langue={langue} />
+    <Parcours langue={langue} />
+    <APropos langue={langue} />
+    <Contact langue={langue} />
+  </main>
+  <PiedDePage langue={langue} />
+</Base>

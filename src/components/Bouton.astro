@@ -1,0 +1,39 @@
+---
+// Bouton.astro : un lien en forme de pilule, réutilisable dans toutes les sections.
+// variante "plein" = fond blanc (sur fond sombre) ; "sombre" = fond sombre (sur fond clair).
+interface Props {
+  href: string;
+  variante?: 'plein' | 'sombre';
+  telecharger?: boolean;
+}
+const { href, variante = 'plein', telecharger = false } = Astro.props;
+---
+
+<a class:list={['bouton', variante]} href={href} download={telecharger || undefined}>
+  <slot />
+</a>
+
+<style>
+  .bouton {
+    display: inline-block;
+    padding: var(--espace-2) var(--espace-3);
+    border-radius: var(--arrondi-pilule);
+    font-weight: var(--graisse-moyenne);
+    text-decoration: none;
+    transition: transform var(--duree-survol) ease;
+  }
+
+  .bouton:hover {
+    transform: translateY(var(--soulevement-survol));
+  }
+
+  .plein {
+    background: var(--texte-sur-sombre);
+    color: var(--sombre);
+  }
+
+  .sombre {
+    background: var(--sombre);
+    color: var(--texte-sur-sombre);
+  }
+</style>

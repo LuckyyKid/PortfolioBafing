@@ -1,0 +1,60 @@
+---
+// APropos.astro : la section claire qui te présente en quelques paragraphes.
+// Les textes viennent de src/data/textes.js ; le lien du CV apparaît quand il est rempli dans liens.js.
+import Bouton from './Bouton.astro';
+import { cv } from '../data/liens.js';
+import { textes } from '../data/textes.js';
+
+interface Props {
+  langue: 'fr' | 'en';
+}
+const { langue } = Astro.props;
+const t = textes[langue];
+---
+
+<section class="apropos" id="a-propos" aria-labelledby="apropos-titre">
+  <div class="conteneur">
+    <h2 id="apropos-titre">{t.aproposTitre}</h2>
+    <div class="texte">
+      {t.aproposTexte.map((paragraphe) => <p>{paragraphe}</p>)}
+      {cv && <Bouton href={cv} variante="sombre" telecharger>{t.aproposCv}</Bouton>}
+    </div>
+  </div>
+</section>
+
+<style>
+  .apropos {
+    padding-block: var(--espace-8);
+    background: var(--clair);
+    color: var(--texte-sur-clair);
+  }
+
+  .conteneur {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: var(--espace-4);
+  }
+
+  h2 {
+    font-size: var(--taille-titre-section);
+    font-weight: var(--graisse-forte);
+    letter-spacing: var(--approche-titre);
+    line-height: var(--interligne-titre);
+  }
+
+  .texte {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--espace-3);
+    max-width: var(--largeur-texte);
+    font-size: var(--taille-intro);
+    color: var(--texte-sur-clair-doux);
+  }
+
+  @media (max-width: 768px) {
+    .conteneur {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

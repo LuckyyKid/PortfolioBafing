@@ -1,0 +1,92 @@
+---
+// PiedDePage.astro : le bas du site, comme sur Expand : fond clair avec ton nom en très grand,
+// la vague au milieu, puis le fond sombre avec la navigation, le bouton de contact et la mention.
+import Vague from './Vague.astro';
+import Bouton from './Bouton.astro';
+import { nom, courriel, navigation } from '../data/liens.js';
+import { textes } from '../data/textes.js';
+
+interface Props {
+  langue: 'fr' | 'en';
+}
+const { langue } = Astro.props;
+const t = textes[langue];
+const annee = new Date().getFullYear();
+---
+
+<footer class="pied avec-vague">
+  <Vague />
+
+  <!-- Le grand nom est décoratif (gris sur clair, peu contrasté exprès) : les lecteurs d'écran l'ignorent. -->
+  <p class="grand-nom" aria-hidden="true">{nom}</p>
+
+  <div class="bas">
+    <nav aria-label={t.navigationPied}>
+      <ul>
+        {navigation.map((lien) => (
+          <li><a href={lien.ancre}>{lien[langue]}</a></li>
+        ))}
+      </ul>
+    </nav>
+    <Bouton href={`mailto:${courriel}`}>{t.piedBouton}</Bouton>
+    <p class="mention">© {annee} {nom}. {t.piedMention}</p>
+  </div>
+</footer>
+
+<style>
+  .pied {
+    /* Réglages de la vague pour le pied de page : au milieu, entre le clair et le sombre. */
+    --vague-bas: -14%;
+    --vague-hauteur: 62%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: var(--espace-8) var(--gouttiere) var(--espace-4);
+    background: var(--clair);
+    text-align: center;
+  }
+
+  .grand-nom {
+    font-size: var(--taille-nom-pied);
+    font-weight: var(--graisse-forte);
+    letter-spacing: var(--approche-titre);
+    line-height: var(--interligne-titre);
+    color: var(--nom-gris);
+  }
+
+  /* Le bloc du bas est poussé tout en bas, sur la partie sombre de la vague. */
+  .bas {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--espace-4);
+    margin-top: auto;
+    color: var(--texte-sur-sombre);
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--espace-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  ul a {
+    text-decoration: none;
+  }
+
+  ul a:hover {
+    text-decoration: underline;
+  }
+
+  .mention {
+    font-size: var(--taille-petit);
+    color: var(--texte-sur-sombre-doux);
+  }
+</style>

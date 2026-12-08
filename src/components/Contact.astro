@@ -1,0 +1,58 @@
+---
+// Contact.astro : la section claire qui invite à t'écrire, avec ton courriel et tes réseaux.
+// L'adresse et les réseaux se changent dans src/data/liens.js.
+import Bouton from './Bouton.astro';
+import { courriel, reseaux } from '../data/liens.js';
+import { textes } from '../data/textes.js';
+
+interface Props {
+  langue: 'fr' | 'en';
+}
+const { langue } = Astro.props;
+const t = textes[langue];
+---
+
+<section class="contact" id="contact" aria-labelledby="contact-titre">
+  <div class="conteneur">
+    <h2 id="contact-titre">{t.contactTitre}</h2>
+    <p>{t.contactTexte}</p>
+    <Bouton href={`mailto:${courriel}`} variante="sombre">{courriel}</Bouton>
+    <ul class="reseaux">
+      {reseaux.map((reseau) => (
+        <li><a href={reseau.lien}>{reseau.nom}</a></li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .contact {
+    padding-block: var(--espace-8) var(--espace-6);
+    background: var(--clair);
+    color: var(--texte-sur-clair);
+    text-align: center;
+  }
+
+  h2 {
+    font-size: var(--taille-titre-section);
+    font-weight: var(--graisse-forte);
+    letter-spacing: var(--approche-titre);
+    line-height: var(--interligne-titre);
+  }
+
+  p {
+    max-width: var(--largeur-texte);
+    margin: var(--espace-3) auto var(--espace-4);
+    font-size: var(--taille-intro);
+    color: var(--texte-sur-clair-doux);
+  }
+
+  .reseaux {
+    display: flex;
+    justify-content: center;
+    gap: var(--espace-3);
+    margin: var(--espace-4) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+</style>

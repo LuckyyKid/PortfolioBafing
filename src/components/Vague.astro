@@ -1,0 +1,114 @@
+---
+// Vague.astro : la bande de couleur floue qui ondule lentement (comme le pied de page d'Expand).
+// Pour l'utiliser : mets class="avec-vague" sur la section, puis <Vague /> au tout début de la section.
+
+// Options :
+//   inverse : dégradé du sombre vers le clair (pour passer d'une section sombre à une section claire)
+//   double  : ajoute la deuxième bande, plus transparente et plus lente (oui par défaut)
+interface Props {
+  inverse?: boolean;
+  double?: boolean;
+}
+const { inverse = false, double = true } = Astro.props;
+---
+
+<div class:list={['vague', { inverse }]} aria-hidden="true"></div>
+{double && <div class:list={['vague', 'deux', { inverse }]} aria-hidden="true"></div>}
+
+<!-- is:global : ces règles visent aussi la section qui contient la vague, pas seulement ce composant. -->
+<style is:global>
+  /* ---------- La section qui porte la vague ---------- */
+  .avec-vague {
+    position: relative;   /* la vague se place par rapport à la section */
+    overflow: hidden;     /* coupe la bande plus large que l'écran : pas de défilement de côté */
+    isolation: isolate;   /* la vague reste derrière le contenu de cette section seulement */
+  }
+
+  /* Fondu en bas de la section, pour que la vague se raccorde sans trait à la section suivante.
+     Réglable par section : --fondu-hauteur (0 = pas de fondu) et --fondu-couleur (fond de la section suivante).
+     Il ne bouge pas : il n'ajoute aucun travail à l'animation. */
+  .avec-vague::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: var(--fondu-hauteur, 0);
+    z-index: 0;
+    background: linear-gradient(to bottom, transparent, var(--fondu-couleur, transparent));
+    pointer-events: none;
+  }
+
+  /* Tout le contenu de la section passe au-dessus de la vague. */
+  .avec-vague > :not(.vague) {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ---------- La vague ---------- */
+  /* Chaque section peut changer ces réglages avec les variables --vague-… :
+     --vague-haut, --vague-bas, --vague-hauteur, --vague-opacite. */
+  .vague {
+    position: absolute;
+    left: -30%;           /* plus large que l'écran des deux côtés */
+    right: -30%;
+    top: var(--vague-haut, auto);
+    bottom: var(--vague-bas, -14%);
+    height: var(--vague-hauteur, 62%);
+    z-index: 0;
+    opacity: var(--vague-opacite, 1);
+    pointer-events: none; /* on peut cliquer à travers */
+
+    /* Le dégradé, de haut en bas : transparent, vif, bleu foncé, puis sombre. */
+    background: linear-gradient(
+      to bottom,
+      transparent 0%,
+      color-mix(in srgb, var(--vif) 35%, transparent) 14%,
+      var(--vif) 24%,
+      var(--bleu-fonce) 36%,
+      var(--sombre) 52%
+    );
+
+    filter: blur(var(--vague-flou));            /* bords doux */
+    border-radius: 50% 50% 0 0 / 30% 30% 0 0;   /* haut arrondi */
+
+    /* Aller-retour lent et sans fin. */
+    animation: onduler var(--duree) ease-in-out infinite alternate;
+    will-change: transform; /* le navigateur confie l'animation à la carte graphique */
+  }
+
+  /* La deuxième bande : plus transparente, plus lente, partie plus tôt.
+     Les deux bandes ne sont ainsi jamais synchronisées. */
+  .vague.deux {
+    opacity: calc(var(--vague-opacite, 1) * var(--vague-opacite-deux));
+    animation-duration: calc(var(--duree) * 1.4);
+    animation-delay: -5s;
+  }
+
+  /* Variante « inverse » : sombre, bleu foncé, vif, puis clair. */
+  .vague.inverse {
+    background: linear-gradient(
+      to bottom,
+      var(--sombre) 0%,
+      var(--bleu-fonce) 30%,
+      var(--vif) 48%,
+      color-mix(in srgb, var(--clair) 90%, transparent) 70%,
+      var(--clair) 90%
+    );
+  }
+
+  /* Le mouvement : on n'anime QUE transform (rotation et montée).
+     Rien sur top, height ni background : c'est la carte graphique qui travaille. */
+  @keyframes onduler {
+    0%   { transform: translateY(8%) rotate(-7deg); }
+    50%  { transform: translateY(0%) rotate(2deg); }
+    100% { transform: translateY(6%) rotate(6deg); }
+  }
+
+  /* « Réduire les animations » : la vague reste immobile. */
+  @media (prefers-reduced-motion: reduce) {
+    .vague {
+      animation: none;
+    }
+  }
+</style>

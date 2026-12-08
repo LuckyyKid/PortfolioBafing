@@ -1,0 +1,8 @@
+# Dossiers générés : ils se recréent tout seuls
+node_modules/
+dist/
+.astro/
+.vercel/
+
+# Réglages de l'éditeur
+.idea/

@@ -1,0 +1,101 @@
+---
+// Parcours.astro : le passage en vague du sombre vers le clair, puis ton parcours sur fond clair.
+// Les étapes viennent de src/data/parcours.js.
+import Vague from './Vague.astro';
+import { parcours } from '../data/parcours.js';
+import { textes } from '../data/textes.js';
+
+interface Props {
+  langue: 'fr' | 'en';
+}
+const { langue } = Astro.props;
+const t = textes[langue];
+---
+
+<!-- Le passage : une seule bande, au dégradé inversé (sombre, bleu, vif, clair). Purement décoratif. -->
+<div class="passage avec-vague" aria-hidden="true">
+  <Vague inverse double={false} />
+</div>
+
+<section class="parcours" id="parcours" aria-labelledby="parcours-titre">
+  <div class="conteneur">
+    <h2 id="parcours-titre">{t.parcoursTitre}</h2>
+
+    <ol class="etapes">
+      {parcours.map((etape) => (
+        <li>
+          <p class="periode">{etape.periode[langue]}</p>
+          <div>
+            <h3>{etape.titre[langue]}</h3>
+            <p class="lieu">{etape.lieu}</p>
+            <p>{etape.description[langue]}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .passage {
+    /* Réglages de la vague pour le passage : elle part un peu sous le haut et déborde en bas. */
+    --vague-haut: 20%;
+    --vague-bas: auto;
+    --vague-hauteur: 120%;
+    /* Fondu vers le fond clair du Parcours, juste en dessous. */
+    --fondu-hauteur: 35%;
+    --fondu-couleur: var(--clair);
+
+    min-height: 46vh;
+    background: var(--sombre);
+  }
+
+  .parcours {
+    padding-block: var(--espace-8) var(--espace-10);
+    background: var(--clair);
+    color: var(--texte-sur-clair);
+  }
+
+  h2 {
+    font-size: var(--taille-titre-section);
+    font-weight: var(--graisse-forte);
+    letter-spacing: var(--approche-titre);
+    line-height: var(--interligne-titre);
+  }
+
+  .etapes {
+    margin: var(--espace-6) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .etapes > li {
+    display: grid;
+    grid-template-columns: var(--largeur-periode) 1fr;
+    gap: var(--espace-3);
+    padding-block: var(--espace-4);
+    border-top: var(--trait) solid var(--nom-gris);
+  }
+
+  .periode,
+  .lieu {
+    color: var(--texte-sur-clair-doux);
+  }
+
+  h3 {
+    font-size: var(--taille-carte-titre);
+    font-weight: var(--graisse-moyenne);
+  }
+
+  .lieu {
+    margin-bottom: var(--espace-1);
+  }
+
+  /* Petit écran : la période passe au-dessus du texte. */
+  @media (max-width: 640px) {
+    .etapes > li {
+      grid-template-columns: 1fr;
+      gap: var(--espace-1);
+    }
+  }
+</style>

@@ -1,0 +1,57 @@
+---
+// Hero.astro : le haut de page, sur fond sombre, avec la vague qui monte depuis le bas de l'écran.
+// Contient le seul h1 de la page (ton nom).
+import Vague from './Vague.astro';
+import Bouton from './Bouton.astro';
+import { nom } from '../data/liens.js';
+import { textes } from '../data/textes.js';
+
+interface Props {
+  langue: 'fr' | 'en';
+}
+const { langue } = Astro.props;
+const t = textes[langue];
+---
+
+<section class="hero avec-vague">
+  <Vague />
+  <div class="conteneur">
+    <h1>{nom}</h1>
+    <p>{t.heroIntro}</p>
+    <Bouton href="#projets">{t.heroBouton}</Bouton>
+  </div>
+</section>
+
+<style>
+  .hero {
+    /* Réglages de la vague pour cette section : elle monte depuis le bas, discrète. */
+    --vague-bas: -38%;
+    --vague-hauteur: 70%;
+    --vague-opacite: 0.9;
+    /* Fondu vers le fond sombre de la section Projets, juste en dessous. */
+    --fondu-hauteur: 22%;
+    --fondu-couleur: var(--sombre);
+
+    display: flex;
+    align-items: center;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding-block: var(--espace-10);
+    background: var(--sombre);
+    text-align: center;
+  }
+
+  h1 {
+    font-size: var(--taille-hero);
+    font-weight: var(--graisse-forte);
+    letter-spacing: var(--approche-titre);
+    line-height: var(--interligne-titre);
+  }
+
+  p {
+    max-width: var(--largeur-texte);
+    margin: var(--espace-3) auto var(--espace-4);
+    font-size: var(--taille-intro);
+    color: var(--texte-sur-sombre-doux);
+  }
+</style>

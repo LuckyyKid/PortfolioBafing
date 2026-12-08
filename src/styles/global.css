@@ -1,0 +1,160 @@
+/* global.css : toutes les variables du site (couleurs, polices, tailles, espacements, arrondis).
+   Pour changer l'apparence du site, c'est ici qu'on modifie, nulle part ailleurs. */
+
+:root {
+  /* ---------- Couleurs (provisoires, en attendant la palette finale) ---------- */
+  --clair: #f4f5f7;          /* fond clair (sections claires, haut du pied de page) */
+  --vif: #1f6bff;            /* cœur lumineux de la vague */
+  --sombre: #040a18;         /* fond sombre (sous la vague) */
+  --bleu-fonce: #0b2a8a;     /* le bleu entre le vif et le sombre dans la vague */
+
+  --texte-sur-sombre: #ffffff;                        /* texte principal sur fond sombre */
+  --texte-sur-sombre-doux: rgba(255, 255, 255, 0.75); /* texte secondaire sur fond sombre */
+  --texte-sur-clair: #0b0d12;                         /* texte principal sur fond clair */
+  --texte-sur-clair-doux: #4a5060;                    /* texte secondaire sur fond clair */
+  --nom-gris: #d9dce2;       /* le très grand nom décoratif du pied de page */
+  --focus: #3d82ff;          /* contour quand on navigue au clavier */
+
+  /* ---------- Effet verre (surfaces qui flottent : navigation, cartes) ---------- */
+  --verre-fond: rgba(255, 255, 255, 0.06);        /* fond translucide */
+  --verre-fond-repli: rgba(20, 28, 48, 0.92);     /* si le flou n'est pas supporté */
+  --verre-fond-nav: rgba(4, 10, 24, 0.62);        /* la navigation passe aussi sur le clair */
+  --verre-fond-nav-repli: rgba(4, 10, 24, 0.94);
+  --verre-contour: rgba(255, 255, 255, 0.14);     /* contour fin */
+  --verre-flou: 16px;
+  --verre-saturation: 160%;
+
+  /* ---------- La vague ---------- */
+  --duree: 14s;              /* un aller de l'ondulation (le retour prend autant) */
+  --vague-flou: 14px;        /* flou des bords de la bande */
+  --vague-opacite-deux: 0.55;/* opacité de la deuxième bande */
+
+  /* ---------- Polices ---------- */
+  --police: 'Schibsted Grotesk', system-ui, sans-serif;
+  --graisse-normale: 400;
+  --graisse-moyenne: 500;
+  --graisse-forte: 800;
+
+  /* ---------- Tailles de texte ---------- */
+  --taille-petit: 0.875rem;
+  --taille-texte: 1.0625rem;
+  --taille-intro: 1.1875rem;
+  --taille-carte-titre: 1.375rem;
+  --taille-titre-section: clamp(2.25rem, 5vw, 4rem);
+  --taille-hero: clamp(3.5rem, 9vw, 8.25rem);
+  --taille-nom-pied: clamp(4rem, 10vw, 9.5rem);
+  --interligne: 1.6;
+  --interligne-titre: 0.95;
+  --approche-titre: -0.05em;  /* lettres resserrées des grands titres */
+
+  /* ---------- Espacements ---------- */
+  --espace-1: 0.5rem;
+  --espace-2: 1rem;
+  --espace-3: 1.5rem;
+  --espace-4: 2rem;
+  --espace-6: 3rem;
+  --espace-8: 5rem;
+  --espace-10: 7.5rem;
+  --gouttiere: clamp(1rem, 4vw, 3rem);   /* marge sur les côtés de l'écran */
+  --largeur-max: 72rem;                  /* largeur maximale du contenu */
+  --largeur-texte: 38rem;                /* longueur de ligne confortable */
+  --largeur-periode: 12rem;              /* colonne des dates dans le parcours */
+  --hauteur-nav: 4rem;
+
+  /* ---------- Petites animations ---------- */
+  --duree-survol: 0.2s;        /* vitesse des effets au survol */
+  --soulevement-survol: -2px;  /* de combien un bouton monte au survol */
+
+  /* ---------- Arrondis et traits ---------- */
+  --arrondi-petit: 10px;
+  --arrondi: 18px;
+  --arrondi-pilule: 999px;
+  --trait: 1px;
+  --trait-focus: 2px;
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--hauteur-nav) + var(--espace-2));
+}
+
+body {
+  margin: 0;
+  font-family: var(--police);
+  font-size: var(--taille-texte);
+  line-height: var(--interligne);
+  color: var(--texte-sur-sombre);
+  background: var(--sombre);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+/* Contour bien visible pour la navigation au clavier. */
+:focus-visible {
+  outline: var(--trait-focus) solid var(--focus);
+  outline-offset: 3px;
+}
+
+/* Conteneur centré, réutilisé par toutes les sections. */
+.conteneur {
+  width: 100%;
+  max-width: var(--largeur-max);
+  margin-inline: auto;
+  padding-inline: var(--gouttiere);
+}
+
+/* Texte lu par les lecteurs d'écran mais invisible à l'écran. */
+.invisible {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Effet verre réutilisable ---------- */
+.verre {
+  background: var(--verre-fond-repli);   /* repli : fond plus opaque */
+  border: var(--trait) solid var(--verre-contour);
+  border-radius: var(--arrondi);
+}
+
+/* Si le navigateur sait flouter l'arrière-plan, on passe au vrai verre. */
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .verre {
+    background: var(--verre-fond);
+    -webkit-backdrop-filter: blur(var(--verre-flou)) saturate(var(--verre-saturation));
+    backdrop-filter: blur(var(--verre-flou)) saturate(var(--verre-saturation));
+  }
+}
+
+/* ---------- « Réduire les animations » : on coupe tout ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
